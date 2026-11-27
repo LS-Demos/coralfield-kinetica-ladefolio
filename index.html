@@ -1,1 +1,4209 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Girish Lade — Engineer. Designer. Builder.</title>
+
+<meta name="description" content="Girish Lade, UI/UX designer, full-stack developer and founder of LadeStack. Building thoughtful software, browser-first developer tools and practical digital products.">
+<meta name="author" content="Girish Balaso Lade">
+<meta name="theme-color" content="#F2EFE6">
+
+<meta property="og:title" content="Girish Lade — Building useful things for the internet.">
+<meta property="og:description" content="Explore my work, creative experiments and the LadeStack ecosystem.">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23191917'/%3E%3Ctext x='12' y='46' font-size='40' font-weight='bold' fill='%23F2EFE6'%3Eg.%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================
+   DESIGN SYSTEM
+========================================= */
+
+:root {
+    --paper: #f2efe6;
+    --white: #fffdf8;
+    --ink: #191917;
+    --muted: #6c6c62;
+    --coral: #f77f65;
+    --green: #7dc59a;
+    --sky: #cde5ee;
+    --yellow: #f8cf55;
+    --line: #cbc9be;
+    --sans: 'DM Sans', Arial, sans-serif;
+    --serif: 'Playfair Display', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+    --shadow: 0 16px 40px rgba(30,30,20,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: .025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+::selection {
+    background: var(--coral);
+    color: var(--ink);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #227bce;
+    outline-offset: 5px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1, h2, h3 {
+    letter-spacing: -.055em;
+    line-height: 1.04;
+}
+
+p {
+    line-height: 1.65;
+}
+
+em {
+    font-family: var(--serif);
+    font-weight: 500;
+}
+
+.container {
+    width: min(1380px, calc(100% - 100px));
+    margin-inline: auto;
+}
+
+.narrow {
+    max-width: 1140px;
+    margin-inline: auto;
+}
+
+.section {
+    padding: 100px 0;
+}
+
+.section-border {
+    border-top: 1px solid var(--line);
+}
+
+.eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 17px;
+}
+
+.eyebrow::before {
+    content: "✳";
+    margin-right: 9px;
+    font-size: 11px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.section-heading h2 {
+    font-size: clamp(35px, 4.2vw, 64px);
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 630px;
+    margin: 15px auto 0;
+    font-size: 15px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    min-height: 45px;
+    padding: 12px 19px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid var(--ink);
+    transition: transform .25s, box-shadow .25s, background .25s;
+}
+
+.btn:hover {
+    transform: translate(-2px,-3px);
+    box-shadow: 4px 5px 0 var(--ink);
+}
+
+.btn-dark {
+    background: var(--ink);
+    color: white;
+}
+
+.btn-light {
+    background: var(--sky);
+}
+
+.btn-outline {
+    background: transparent;
+}
+
+.arrow {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.reveal {
+    transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+}
+
+.js .reveal:not(.visible) {
+    opacity: 0;
+    transform: translateY(28px);
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(242,239,230,.96);
+    border-bottom: 1px solid var(--ink);
+    backdrop-filter: blur(16px);
+}
+
+.nav {
+    max-width: 1600px;
+    margin: auto;
+    min-height: 72px;
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 25px;
+    letter-spacing: -1.8px;
+    font-weight: 900;
+}
+
+.brand-mark {
+    width: 34px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    font-size: 43px;
+    line-height: .6;
+    font-weight: 900;
+    transform: rotate(-8deg);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 12px;
+    font-weight: 700;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    height: 1px;
+    background: currentColor;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -5px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s;
+}
+
+.nav-links a:hover::after {
+    transform: scaleX(1);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--ink);
+    padding: 8px 12px;
+    font-size: 23px;
+}
+
+.progress-bar {
+    height: 3px;
+    width: 0;
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    background: var(--coral);
+}
+
+/* =========================================
+   CINEMATIC HERO
+========================================= */
+
+.hero {
+    min-height: 650px;
+    position: relative;
+    isolation: isolate;
+    border-bottom: 1px solid var(--ink);
+    overflow: hidden;
+    background: #b8d3dc;
+}
+
+.hero-landscape {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=88');
+    background-size: cover;
+    background-position: center 58%;
+    animation: landscape-in 1.6s ease both;
+}
+
+.hero::before {
+    position: absolute;
+    content: "";
+    z-index: -2;
+    inset: 0;
+    background:
+        linear-gradient(90deg,
+            #f2efe6 0%,
+            rgba(242,239,230,.94) 15%,
+            rgba(242,239,230,.66) 37%,
+            transparent 78%
+        ),
+        linear-gradient(0deg, rgba(242,239,230,.35), transparent 40%);
+}
+
+@keyframes landscape-in {
+    from { transform: scale(1.05); }
+    to { transform: scale(1); }
+}
+
+.hero-content {
+    padding: 72px 0 170px;
+    max-width: 760px;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: clamp(52px, 6.5vw, 101px);
+    letter-spacing: -.085em;
+    font-weight: 900;
+    line-height: .98;
+    max-width: 850px;
+}
+
+.hero h1 em {
+    display: block;
+    letter-spacing: -.075em;
+    margin-top: 5px;
+}
+
+.hero-description {
+    max-width: 530px;
+    margin-top: 24px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.hero-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+    font-family: var(--mono);
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+.hero-meta span + span {
+    padding-left: 15px;
+    border-left: 1px solid var(--ink);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #258b46;
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 0 4px rgba(37,139,70,.12);
+}
+
+.hero-stamp {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    font-family: var(--mono);
+    color: white;
+    font-size: 10px;
+    text-shadow: 0 1px 8px #000;
+    letter-spacing: .15em;
+}
+
+.prompt-stack {
+    position: absolute;
+    left: 54%;
+    bottom: 32px;
+    width: min(480px, 82%);
+    transform: translateX(-50%);
+    animation: float 5s ease-in-out infinite;
+}
+
+.prompt-back {
+    position: absolute;
+    inset: 0;
+    background: var(--yellow);
+    border: 1px solid var(--ink);
+    transform: translate(-14px,-12px) rotate(-3deg);
+}
+
+.prompt-back.second {
+    background: var(--sky);
+    transform: translate(9px,-19px) rotate(4deg);
+}
+
+.prompt-card {
+    width: 100%;
+    min-height: 90px;
+    padding: 20px 24px;
+    background: var(--coral);
+    border: 1px solid var(--ink);
+    box-shadow: 7px 9px 0 rgba(25,25,23,.22);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    position: relative;
+    font-family: var(--serif);
+    font-size: 22px;
+    text-align: left;
+}
+
+.prompt-card:hover {
+    background: #ff947d;
+}
+
+.prompt-card strong {
+    font-family: var(--sans);
+    font-size: 44px;
+    letter-spacing: -.1em;
+}
+
+@keyframes float {
+    0%,100% { transform: translate(-50%,0); }
+    50% { transform: translate(-50%,-8px); }
+}
+
+/* =========================================
+   ABOUT & TECHNOLOGY
+========================================= */
+
+.about-section {
+    padding-bottom: 110px;
+}
+
+.tech-strip {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 26px;
+    padding: 15px 0 42px;
+}
+
+.tech-logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -.06em;
+}
+
+.tech-logo b {
+    display: inline-grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 3px;
+    background: var(--ink);
+    color: white;
+    font-size: 15px;
+    letter-spacing: -.06em;
+}
+
+.tech-logo.react { color: #087ea4; }
+.tech-logo.js b { background: #f3d34a; color: #222; }
+.tech-logo.ts b { background: #3178c6; }
+.tech-logo.node { color: #397e37; }
+.tech-logo.figma { color: #333; }
+.tech-logo.astro { color: #4c3c8d; }
+
+.principles {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 12px;
+    align-items: start;
+}
+
+.principle {
+    background: var(--white);
+    padding: 23px 20px;
+    border-radius: 12px;
+    min-height: 190px;
+    box-shadow: 0 12px 22px rgba(30,30,20,.045);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.principle:nth-child(even) {
+    margin-top: 15px;
+}
+
+.principle:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+.principle-index {
+    color: #c8583f;
+    font-family: var(--mono);
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.principle h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.principle p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =========================================
+   CORAL INTERACTIVE PRODUCT PLAYGROUND
+========================================= */
+
+.project-section {
+    padding-top: 35px;
+    padding-bottom: 105px;
+}
+
+.project-playground {
+    border: 1px solid var(--ink);
+    overflow: hidden;
+}
+
+.project-tabs {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    background: var(--white);
+    border-bottom: 1px solid var(--ink);
+}
+
+.project-tab {
+    border: 0;
+    border-right: 1px solid var(--ink);
+    background: transparent;
+    text-align: left;
+    padding: 19px 15px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    transition: background .25s;
+}
+
+.project-tab:last-child {
+    border-right: 0;
+}
+
+.project-tab.active {
+    background: var(--coral);
+}
+
+.project-tab:hover:not(.active) {
+    background: #e8e5dc;
+}
+
+.tab-index {
+    opacity: .5;
+}
+
+.project-stage {
+    background: var(--coral);
+    padding: 42px;
+    min-height: 550px;
+    position: relative;
+    overflow: hidden;
+    transition: background .4s;
+}
+
+.project-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .13;
+    background-image: radial-gradient(#52392d 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+    mask-image: linear-gradient(transparent,#000);
+}
+
+.stage-top {
+    display: grid;
+    grid-template-columns: 1fr .7fr;
+    align-items: start;
+    gap: 45px;
+    position: relative;
+    z-index: 1;
+}
+
+.stage-title {
+    font-size: clamp(34px,4vw,59px);
+    line-height: 1.12;
+    font-weight: 800;
+}
+
+.stage-title span {
+    display: inline;
+    background: var(--white);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 3px 10px;
+}
+
+.speech {
+    position: relative;
+    border: 1px solid rgba(25,25,23,.1);
+    background: var(--white);
+    border-radius: 6px 19px 19px 19px;
+    padding: 22px;
+    box-shadow: 0 6px 18px rgba(70,30,20,.06);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.45;
+}
+
+.speech-label {
+    position: absolute;
+    top: -11px;
+    left: 16px;
+    padding: 4px 11px;
+    background: #f7b8d1;
+    border-radius: 20px;
+    font-family: var(--mono);
+    font-size: 9px;
+}
+
+.stage-widgets {
+    display: grid;
+    grid-template-columns: .85fr 1.3fr .85fr;
+    align-items: center;
+    gap: 26px;
+    position: relative;
+    margin-top: 65px;
+}
+
+.ui-card {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius: 11px;
+    box-shadow: 0 15px 30px rgba(85,35,20,.15);
+    overflow: hidden;
+}
+
+.product-mini {
+    transform: rotate(-2deg);
+    transition: transform .3s;
+}
+
+.product-mini:hover {
+    transform: rotate(0) translateY(-5px);
+}
+
+.product-cover {
+    min-height: 115px;
+    background: linear-gradient(155deg,#ef6054,#ff9e73,#f7cc68);
+    padding: 18px;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-cover::after {
+    content: "";
+    position: absolute;
+    width: 155px;
+    height: 155px;
+    border: 1px solid #ffffff66;
+    border-radius: 50%;
+    right: -35px;
+    top: -50px;
+    box-shadow: 0 0 0 20px #ffffff15,0 0 0 40px #ffffff10;
+}
+
+.cover-symbol {
+    font-family: var(--mono);
+    color: white;
+    font-size: 40px;
+    font-weight: 500;
+    z-index: 1;
+}
+
+.cover-caption {
+    background: var(--yellow);
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    z-index: 1;
+}
+
+.product-info {
+    padding: 17px;
+}
+
+.product-info h3 {
+    font-size: 20px;
+}
+
+.product-info p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 8px 0 15px;
+}
+
+.mini-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.mini-tags span {
+    border-radius: 20px;
+    background: #e9eee5;
+    padding: 5px 8px;
+    font-size: 9px;
+}
+
+.workflow {
+    padding: 13px;
+}
+
+.window-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-bottom: 13px;
+}
+
+.window-bar i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d0cec7;
+}
+
+.window-bar i:first-child { background: #f08776; }
+.window-bar i:nth-child(2) { background: #f2c75c; }
+.window-bar i:nth-child(3) { background: #7dc59a; }
+
+.window-bar span {
+    margin-left: 7px;
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.workflow-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 7px;
+    border-top: 1px solid #eae8e0;
+}
+
+.workflow-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: var(--sky);
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.workflow-row:nth-child(3) .workflow-icon {
+    background: #f4d786;
+}
+
+.workflow-row:nth-child(4) .workflow-icon {
+    background: #f6c6d4;
+}
+
+.workflow-row:nth-child(5) .workflow-icon {
+    background: #bae4c8;
+}
+
+.workflow-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.workflow-text b {
+    display: block;
+    font-size: 12px;
+}
+
+.workflow-text small {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.workflow-check {
+    display: grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    background: #227ed9;
+    color: white;
+    border-radius: 4px;
+    font-size: 10px;
+}
+
+.result-note {
+    padding: 22px;
+    align-self: start;
+    transform: translateY(-12px) rotate(2deg);
+}
+
+.result-note p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 12px 0;
+}
+
+.result-note .btn {
+    min-height: 35px;
+    padding: 8px 12px;
+    font-size: 10px;
+    width: 100%;
+}
+
+.result-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.result-note h3 {
+    font-size: 20px;
+}
+
+.stage-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+    position: relative;
+    font-family: var(--mono);
+    font-size: 10px;
+}
+
+.stage-counter {
+    display: flex;
+    gap: 5px;
+}
+
+.stage-counter i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #19191740;
+}
+
+.stage-counter i.active {
+    background: var(--ink);
+    width: 18px;
+    border-radius: 5px;
+}
+
+/* =========================================
+   GREEN CAPABILITIES SECTION
+========================================= */
+
+.capability-search {
+    max-width: 600px;
+    display: flex;
+    margin: -16px auto 35px;
+    align-items: center;
+    padding: 8px;
+    gap: 12px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    border-radius: 40px;
+    box-shadow: var(--shadow);
+}
+
+.search-badge {
+    background: #eea6cf;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--ink);
+}
+
+.capability-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font-size: 12px;
+    outline: none;
+}
+
+.capability-search button {
+    border: 0;
+    border-radius: 25px;
+    background: var(--ink);
+    color: white;
+    padding: 9px 15px;
+    font-size: 10px;
+}
+
+.capabilities {
+    display: grid;
+    grid-template-columns: 37% 63%;
+    min-height: 465px;
+    border: 1px solid var(--ink);
+}
+
+.capability-tabs {
+    background: var(--white);
+    border-right: 1px solid var(--ink);
+}
+
+.cap-tab {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #deddd5;
+    display: flex;
+    width: 100%;
+    text-align: left;
+    padding: 24px;
+    gap: 22px;
+    align-items: flex-start;
+    transition: background .3s;
+}
+
+.cap-tab:last-child {
+    border-bottom: 0;
+}
+
+.cap-tab.active {
+    background: var(--green);
+}
+
+.cap-tab:hover:not(.active) {
+    background: #e9e8e0;
+}
+
+.cap-number {
+    font-family: var(--mono);
+    font-size: 12px;
+    opacity: .6;
+}
+
+.cap-tab h3 {
+    font-size: 21px;
+}
+
+.cap-tab p {
+    font-size: 11px;
+    margin-top: 6px;
+    color: #555e52;
+}
+
+.cap-description {
+    display: none;
+    font-size: 12px;
+    margin-top: 13px;
+    line-height: 1.6;
+}
+
+.cap-tab.active .cap-description {
+    display: block;
+}
+
+.cap-display {
+    background: var(--green);
+    padding: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.browser-mockup {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid #0000001c;
+    background: var(--paper);
+    box-shadow: 0 18px 30px #194f3133;
+    overflow: hidden;
+}
+
+.browser-top {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    gap: 5px;
+    background: #fffdf8;
+    border-bottom: 1px solid #deddd5;
+}
+
+.browser-top i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #bdbeb5;
+}
+
+.browser-address {
+    margin-left: 12px;
+    flex: 1;
+    padding: 7px 10px;
+    text-align: center;
+    border-radius: 5px;
+    background: #efeee8;
+    font-family: var(--mono);
+    color: #777;
+    font-size: 9px;
+}
+
+.browser-inner {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    min-height: 285px;
+}
+
+.browser-content {
+    padding: 13px;
+    background: #fffdf8;
+}
+
+.browser-content h4 {
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.visual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.visual-tile {
+    min-height: 89px;
+    background: #deded4;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.visual-tile img {
+    width: 100%;
+    height: 69px;
+    object-fit: cover;
+}
+
+.visual-tile span {
+    display: block;
+    padding: 5px;
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.browser-chat {
+    padding: 15px 10px;
+    font-size: 10px;
+}
+
+.browser-chat-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+}
+
+.chat-bubble {
+    padding: 11px;
+    margin: 15px 0;
+    border-radius: 9px;
+    background: var(--sky);
+    line-height: 1.5;
+}
+
+.chat-reply {
+    background: white;
+    padding: 11px;
+    border-radius: 9px;
+    line-height: 1.6;
+}
+
+.browser-chat a {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+/* =========================================
+   EDITORIAL SHOWCASE
+========================================= */
+
+.showcase {
+    background:
+        radial-gradient(ellipse at center,
+            #dbe9e8 0%,
+            var(--paper) 60%);
+    overflow: hidden;
+}
+
+.orbit-decoration {
+    width: 115px;
+    height: 65px;
+    margin: 0 auto 15px;
+    background:
+        radial-gradient(circle,#d79e65 1.7px,transparent 2px);
+    background-size: 11px 11px;
+    mask-image: radial-gradient(ellipse,#000 15%,transparent 70%);
+    transform: rotate(-12deg);
+}
+
+.feature-carousel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 45px;
+    width: 100%;
+    margin: 45px 0 55px;
+}
+
+.feature-card {
+    flex: 0 0 31%;
+    max-width: 530px;
+    border-radius: 13px;
+    border: 1px solid #bdbeb6;
+    background: var(--white);
+    overflow: hidden;
+    box-shadow: 0 15px 35px #20251b17;
+    transform: scale(.88);
+    opacity: .7;
+    transition: transform .4s, opacity .4s;
+}
+
+.feature-card.center {
+    flex-basis: 40%;
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 25px 65px #27393226;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px) scale(.94);
+    opacity: 1;
+}
+
+.feature-card.center:hover {
+    transform: translateY(-8px);
+}
+
+.feature-image {
+    height: 310px;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s;
+}
+
+.feature-card:hover img {
+    transform: scale(1.05);
+}
+
+.feature-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 45%,#0005);
+}
+
+.feature-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--white);
+    padding: 7px 10px;
+    font: 9px var(--mono);
+    border-radius: 5px;
+    z-index: 1;
+}
+
+.feature-overlay {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    right: 15px;
+    z-index: 1;
+}
+
+.feature-overlay span {
+    display: inline-block;
+    background: var(--white);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    box-shadow: var(--shadow);
+}
+
+.feature-info {
+    padding: 18px;
+}
+
+.feature-info h3 {
+    font-size: 23px;
+}
+
+.feature-info p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.feature-info footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    margin-top: 15px;
+    border-top: 1px solid var(--line);
+    font: 10px var(--mono);
+}
+
+.feature-info footer a:hover {
+    text-decoration: underline;
+}
+
+.showcase-link {
+    text-align: center;
+}
+
+/* =========================================
+   PRODUCT GALLERY
+========================================= */
+
+.gallery {
+    padding-top: 35px;
+}
+
+.gallery-head {
+    display: flex;
+    justify-content: flex-end;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.gallery-control {
+    border: 1px solid var(--line);
+    background: transparent;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 18px;
+    transition: background .2s;
+}
+
+.gallery-control:hover {
+    background: var(--coral);
+    border-color: var(--ink);
+}
+
+.gallery-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 45px)/4);
+    gap: 15px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 18px;
+    scroll-behavior: smooth;
+}
+
+.gallery-card {
+    scroll-snap-align: start;
+    min-width: 0;
+}
+
+.gallery-image {
+    position: relative;
+    overflow: hidden;
+    height: 185px;
+    background: var(--sky);
+    border-radius: 6px;
+    border: 1px solid #19191722;
+}
+
+.gallery-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-image::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(transparent,#0004);
+}
+
+.launch-icon {
+    position: absolute;
+    z-index: 1;
+    bottom: 10px;
+    right: 10px;
+    background: white;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    transition: transform .3s;
+}
+
+.gallery-card:hover .launch-icon {
+    transform: rotate(12deg) scale(1.12);
+}
+
+.gallery-type {
+    font: 9px var(--mono);
+    color: var(--muted);
+    margin: 13px 0 7px;
+    text-transform: uppercase;
+}
+
+.gallery-card h3 {
+    font-size: 20px;
+}
+
+.gallery-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.gallery-bottom {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* =========================================
+   BENTO GRID
+========================================= */
+
+.bento {
+    display: grid;
+    grid-template-columns: 1.15fr .75fr .75fr 1.15fr;
+    grid-template-rows: 235px 235px;
+    gap: 8px;
+}
+
+.bento-card {
+    padding: 25px;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.bento-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.bento-card h3 {
+    font-size: 26px;
+    line-height: 1.03;
+}
+
+.bento-card p {
+    font-size: 12px;
+    margin-top: 12px;
+    max-width: 300px;
+    line-height: 1.5;
+}
+
+.bento-card small {
+    font: 10px var(--mono);
+    text-transform: uppercase;
+    opacity: .8;
+}
+
+.bento-card.large {
+    grid-row: span 2;
+    padding: 0;
+    background: var(--white);
+}
+
+.bento-card.last {
+    grid-row: span 2;
+    grid-column: 4;
+    grid-row-start: 1;
+    padding: 0;
+    background: #fff5d9;
+}
+
+.bento-image {
+    height: 55%;
+    background: #14232d;
+    position: relative;
+    overflow: hidden;
+}
+
+.bento-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bento-body {
+    flex: 1;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.bento-card.pink { background: #f4d7d0; }
+.bento-card.blue { background: #cce4e9; }
+.bento-card.mint { background: #d5e7db; }
+.bento-card.yellow { background: #f2dfad; }
+
+.bento-number {
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -.08em;
+}
+
+.bento-arrow {
+    align-self: flex-end;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+/* =========================================
+   CINEMATIC CONTACT
+========================================= */
+
+.contact-cta {
+    min-height: 590px;
+    position: relative;
+    isolation: isolate;
+    border-top: 1px solid var(--line);
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e7dfcc;
+}
+
+.cta-image {
+    position: absolute;
+    z-index: -3;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=85') center 58% / cover;
+}
+
+.contact-cta::before {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    content: "";
+    background:
+        linear-gradient(90deg,
+            #f77f6566,
+            transparent 30%,
+            transparent 70%,
+            #6aa6bd77
+        ),
+        radial-gradient(ellipse at center,
+            #f2efe6fa 0%,
+            #f2efe6e0 34%,
+            #f2efe660 65%,
+            #f2efe610
+        );
+}
+
+.speed-lines {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .4;
+    background: repeating-linear-gradient(
+        174deg,
+        transparent 0px,
+        transparent 17px,
+        #c45b2933 20px,
+        transparent 23px
+    );
+    mask-image: linear-gradient(90deg,#000,transparent 35%,transparent 65%,#000);
+}
+
+.cta-inner {
+    padding: 70px 20px;
+}
+
+.contact-cta h2 {
+    font-size: clamp(53px,7vw,100px);
+    letter-spacing: -.08em;
+    font-weight: 900;
+}
+
+.contact-cta h2 em {
+    display: block;
+    letter-spacing: -.08em;
+    font-size: .9em;
+}
+
+.contact-cta p {
+    margin: 20px auto;
+    font-size: 15px;
+    max-width: 460px;
+}
+
+.cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.copy-email {
+    margin-top: 25px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    border: 1px solid #19191720;
+    border-radius: 40px;
+    padding: 7px 7px 7px 17px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.copy-email span {
+    background: var(--coral);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+}
+
+/* =========================================
+   DARK FOOTER
+========================================= */
+
+.footer {
+    background: #191917;
+    color: #f2efe6;
+    padding: 65px 0 25px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 30px;
+    padding-bottom: 65px;
+}
+
+.footer-tagline {
+    font-size: 29px;
+    margin-top: 20px;
+    max-width: 320px;
+}
+
+.footer-contact {
+    max-width: 380px;
+}
+
+.footer-contact p {
+    color: #b4b4a8;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.footer-email {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #ffffff30;
+    padding: 6px 6px 6px 15px;
+    border-radius: 30px;
+    margin-top: 17px;
+    font-size: 12px;
+}
+
+.footer-email b {
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 9px 14px;
+    border-radius: 25px;
+    font-size: 10px;
+}
+
+.footer-columns {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 25px;
+    padding-bottom: 50px;
+}
+
+.footer-col h4 {
+    font-family: var(--mono);
+    text-transform: uppercase;
+    font-size: 10px;
+    font-weight: 400;
+    color: #8c8c80;
+    letter-spacing: .1em;
+    margin-bottom: 17px;
+}
+
+.footer-col h4::before {
+    content: "· ";
+}
+
+.footer-col a {
+    display: block;
+    width: fit-content;
+    font-size: 12px;
+    color: #d1d1c7;
+    margin-bottom: 12px;
+}
+
+.footer-col a:hover {
+    color: var(--yellow);
+    text-decoration: underline;
+}
+
+.footer-tech {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    align-items: center;
+    border-top: 1px solid #ffffff19;
+    padding: 22px 0;
+    font-size: 12px;
+    color: #a1a197;
+}
+
+.footer-tech strong {
+    color: #eee;
+    font: 9px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-right: auto;
+}
+
+.footer-bottom {
+    border-top: 1px solid #ffffff19;
+    padding-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 10px;
+    color: #8f8f85;
+}
+
+.back-top {
+    color: #f1e6c9;
+}
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 200;
+    background: var(--ink);
+    color: white;
+    padding: 16px 24px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    font-size: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all .3s;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media(max-width: 1100px) {
+
+    .container {
+        width: calc(100% - 60px);
+    }
+
+    .nav {
+        padding-inline: 25px;
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .principles {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .principle:nth-child(even) {
+        margin-top: 0;
+    }
+
+    .project-stage {
+        padding: 30px;
+    }
+
+    .stage-widgets {
+        gap: 15px;
+    }
+
+    .cap-display {
+        padding: 25px;
+    }
+
+    .gallery-track {
+        grid-auto-columns: calc((100% - 30px)/3);
+    }
+
+    .bento {
+        grid-template-columns: repeat(2,1fr);
+        grid-template-rows: auto;
+    }
+
+    .bento-card,
+    .bento-card.large,
+    .bento-card.last {
+        grid-column: auto;
+        grid-row: auto;
+        min-height: 240px;
+    }
+
+    .bento-card.large,
+    .bento-card.last {
+        grid-column: span 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bento-image {
+        height: 100%;
+        min-height: 260px;
+    }
+
+}
+
+@media(max-width: 850px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-actions {
+        margin-left: auto;
+    }
+
+    .nav-actions .btn-outline {
+        display: none;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 25px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--ink);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        display: none;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 16px 5px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .project-tabs {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .project-tab {
+        flex: 0 0 auto;
+        min-width: 145px;
+    }
+
+    .stage-top {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .stage-widgets {
+        grid-template-columns: 1fr 1.2fr;
+        margin-top: 35px;
+    }
+
+    .result-note {
+        transform: none;
+        grid-column: span 2;
+    }
+
+    .capabilities {
+        grid-template-columns: 1fr;
+    }
+
+    .capability-tabs {
+        border-right: 0;
+        border-bottom: 1px solid var(--ink);
+    }
+
+    .cap-tab {
+        padding: 19px;
+    }
+
+    .feature-carousel {
+        gap: 18px;
+    }
+
+    .feature-card {
+        flex-basis: 45%;
+    }
+
+    .feature-card.center {
+        flex-basis: 60%;
+    }
+
+    .feature-image {
+        height: 240px;
+    }
+
+    .footer-columns {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .nav {
+        min-height: 64px;
+        padding: 0 15px;
+        gap: 10px;
+    }
+
+    .brand {
+        font-size: 23px;
+    }
+
+    .nav-actions .btn {
+        font-size: 10px;
+        padding: 10px;
+        min-height: 35px;
+    }
+
+    .menu-toggle {
+        font-size: 18px;
+    }
+
+    .hero {
+        min-height: 690px;
+    }
+
+    .hero-content {
+        padding: 55px 0 200px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px,11vw,70px);
+    }
+
+    .hero::before {
+        background: linear-gradient(
+            180deg,
+            #f2efe6 0%,
+            #f2efe6e8 32%,
+            #f2efe655 70%,
+            transparent
+        );
+    }
+
+    .hero-landscape {
+        background-position: 65% center;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-meta {
+        font-size: 8px;
+        gap: 10px;
+    }
+
+    .hero-meta span + span {
+        padding-left: 10px;
+    }
+
+    .prompt-stack {
+        left: 50%;
+        bottom: 50px;
+    }
+
+    .prompt-card {
+        font-size: 18px;
+        padding: 15px;
+        min-height: 75px;
+    }
+
+    .hero-stamp {
+        bottom: 14px;
+        right: 15px;
+        font-size: 8px;
+    }
+
+    .tech-strip {
+        gap: 20px;
+    }
+
+    .tech-logo {
+        font-size: 17px;
+    }
+
+    .principles {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .principle {
+        min-height: 175px;
+        padding: 17px;
+    }
+
+    .principle:last-child {
+        grid-column: span 2;
+        min-height: auto;
+    }
+
+    .principle h3 {
+        font-size: 17px;
+    }
+
+    .project-stage {
+        padding: 24px 17px;
+    }
+
+    .stage-title {
+        font-size: 32px;
+    }
+
+    .stage-widgets {
+        grid-template-columns: 1fr;
+    }
+
+    .result-note {
+        grid-column: auto;
+    }
+
+    .product-mini {
+        transform: none;
+    }
+
+    .stage-footer {
+        font-size: 8px;
+    }
+
+    .capability-search {
+        gap: 7px;
+    }
+
+    .capability-search input {
+        font-size: 10px;
+    }
+
+    .capability-search button {
+        padding: 8px 12px;
+    }
+
+    .search-badge {
+        font-size: 8px;
+        padding: 7px 9px;
+    }
+
+    .cap-display {
+        padding: 17px;
+    }
+
+    .browser-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .browser-chat {
+        border-top: 1px solid var(--line);
+    }
+
+    .feature-carousel {
+        justify-content: flex-start;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 20px 16px;
+        margin: 10px 0 25px;
+        align-items: stretch;
+    }
+
+    .feature-card,
+    .feature-card.center {
+        flex: 0 0 85%;
+        transform: none;
+        opacity: 1;
+        scroll-snap-align: center;
+    }
+
+    .feature-card:hover {
+        transform: none;
+    }
+
+    .gallery-track {
+        grid-auto-columns: 78%;
+    }
+
+    .gallery-image {
+        height: 200px;
+    }
+
+    .bento-card {
+        padding: 18px;
+    }
+
+    .bento-card h3 {
+        font-size: 23px;
+    }
+
+    .bento-card.large,
+    .bento-card.last {
+        display: flex;
+    }
+
+    .bento-image {
+        height: 210px;
+        min-height: 0;
+    }
+
+    .bento-body {
+        padding: 20px;
+    }
+
+    .contact-cta {
+        min-height: 530px;
+    }
+
+    .contact-cta h2 {
+        font-size: 52px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        padding-bottom: 40px;
+    }
+
+    .footer-contact {
+        width: 100%;
+    }
+
+    .footer-columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 15px;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-tech {
+        gap: 15px;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js .reveal:not(.visible) {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+</style>
+</head>
+
+<body id="top">
+
+<!-- =====================================
+     NAVIGATION
+====================================== -->
+
+<header class="header">
+    <nav class="nav" aria-label="Main navigation">
+
+        <a href="#top" class="brand" aria-label="Girish Lade homepage">
+            <span class="brand-mark">g.</span>
+            <span>lade<span style="color:#777">.dev</span></span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#about">About</a>
+            <a href="#projects">Products</a>
+            <a href="#expertise">Expertise</a>
+            <a href="#work">Selected Work</a>
+            <a href="#philosophy">Philosophy</a>
+        </div>
+
+        <div class="nav-actions">
+            <a class="btn btn-outline"
+               href="https://github.com/girishlade111"
+               target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+
+            <a class="btn btn-dark" href="#contact">
+                Let's Talk <span>↗</span>
+            </a>
+        </div>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navLinks">
+            ☰
+        </button>
+
+    </nav>
+
+    <div class="progress-bar" id="progressBar"></div>
+</header>
+
+<main>
+
+<!-- =====================================
+     HERO
+====================================== -->
+
+<section class="hero">
+
+    <div class="hero-landscape"></div>
+
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Independent builder · Pune, India
+            </div>
+
+            <h1>
+                Building useful things
+                <em>for the internet.</em>
+            </h1>
+
+            <p class="hero-description">
+                I'm Girish Lade — a UI/UX designer,
+                full-stack developer and founder of LadeStack.
+                I turn curious ideas into thoughtful digital
+                products that make everyday work a little easier.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn btn-dark" href="#projects">
+                    <span style="color:#f8cf55">✳</span>
+                    Explore my work
+                    <span class="arrow">↗</span>
+                </a>
+
+                <a class="btn btn-light"
+                   href="https://ladestack.in/"
+                   target="_blank" rel="noopener noreferrer">
+                    Visit LadeStack
+                    <span class="arrow">↗</span>
+                </a>
+            </div>
+
+            <div class="hero-meta">
+                <span><i class="status-dot"></i> Open to ideas</span>
+                <span>Design + engineering</span>
+                <span>Browser-first thinking</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="prompt-stack">
+        <div class="prompt-back"></div>
+        <div class="prompt-back second"></div>
+
+        <button class="prompt-card" id="heroPrompt">
+            <strong>g.</strong>
+            <span id="promptText">
+                Hey, let's build something useful.
+            </span>
+            <span>↗</span>
+        </button>
+    </div>
+
+    <div class="hero-stamp">
+        FIG. 01 — THE BUILDER'S MINDSET
+    </div>
+
+</section>
+
+<!-- =====================================
+     ABOUT & TECHNOLOGY
+====================================== -->
+
+<section class="section about-section" id="about">
+
+    <div class="container narrow">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">The person behind the pixels</div>
+
+            <h2>
+                Engineer by training.
+                <em>Builder by choice.</em>
+            </h2>
+
+            <p>
+                My mechanical engineering foundation shaped the way
+                I approach problems. Today, I bring that same
+                curiosity into software, interaction design and
+                independent product development.
+            </p>
+        </div>
+
+        <div class="tech-strip reveal">
+
+            <span class="tech-logo react">⚛ React</span>
+
+            <span class="tech-logo js">
+                <b>JS</b> JavaScript
+            </span>
+
+            <span class="tech-logo ts">
+                <b>TS</b> TypeScript
+            </span>
+
+            <span class="tech-logo node">⬡ Node.js</span>
+
+            <span class="tech-logo figma">✿ Figma</span>
+
+            <span class="tech-logo astro">▲ Astro</span>
+
+        </div>
+
+        <div class="principles">
+
+            <article class="principle reveal">
+                <div class="principle-index">✳ FIELD 01</div>
+                <h3>Design with purpose.</h3>
+                <p>
+                    Clean interfaces, thoughtful interactions
+                    and experiences that feel natural.
+                </p>
+            </article>
+
+            <article class="principle reveal">
+                <div class="principle-index">✳ FIELD 02</div>
+                <h3>Build for the browser.</h3>
+                <p>
+                    Make powerful development workflows
+                    accessible without unnecessary setup.
+                </p>
+            </article>
+
+            <article class="principle reveal">
+                <div class="principle-index">✳ FIELD 03</div>
+                <h3>Privacy matters.</h3>
+                <p>
+                    Prefer local processing and user control
+                    wherever the workflow allows it.
+                </p>
+            </article>
+
+            <article class="principle reveal">
+                <div class="principle-index">✳ FIELD 04</div>
+                <h3>Think beyond code.</h3>
+                <p>
+                    Connect design, engineering, research
+                    and product strategy.
+                </p>
+            </article>
+
+            <article class="principle reveal">
+                <div class="principle-index">✳ FIELD 05</div>
+                <h3>Stay curious.</h3>
+                <p>
+                    Experiment continuously. Question defaults.
+                    Improve through real feedback.
+                </p>
+            </article>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- =====================================
+     PRODUCT PLAYGROUND
+====================================== -->
+
+<section class="section project-section" id="projects">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">The LadeStack ecosystem</div>
+            <h2>What will you <em>build?</em></h2>
+            <p>
+                A collection of practical tools for developers,
+                students, creators and curious minds.
+            </p>
+        </div>
+
+        <div class="project-playground reveal">
+
+            <div class="project-tabs" role="tablist" aria-label="Featured products">
+
+                <button class="project-tab active" data-project="0"
+                        role="tab" aria-selected="true"
+                        aria-controls="projectStage" id="projectTab0">
+                    <span class="tab-index">01</span>
+                    GB Coder
+                </button>
+
+                <button class="project-tab" data-project="1"
+                        role="tab" aria-selected="false"
+                        aria-controls="projectStage" id="projectTab1">
+                    <span class="tab-index">02</span>
+                    LS PDF
+                </button>
+
+                <button class="project-tab" data-project="2"
+                        role="tab" aria-selected="false"
+                        aria-controls="projectStage" id="projectTab2">
+                    <span class="tab-index">03</span>
+                    MD2PDF
+                </button>
+
+                <button class="project-tab" data-project="3"
+                        role="tab" aria-selected="false"
+                        aria-controls="projectStage" id="projectTab3">
+                    <span class="tab-index">04</span>
+                    Swift Resume
+                </button>
+
+                <button class="project-tab" data-project="4"
+                        role="tab" aria-selected="false"
+                        aria-controls="projectStage" id="projectTab4">
+                    <span class="tab-index">05</span>
+                    LS Image
+                </button>
+
+            </div>
+
+            <div class="project-stage" id="projectStage"
+                 role="tabpanel" aria-labelledby="projectTab0">
+
+                <div class="stage-top">
+
+                    <h3 class="stage-title" id="stageTitle">
+                        <span>Turn any idea into <em>working code.</em></span>
+                    </h3>
+
+                    <div class="speech">
+                        <span class="speech-label">✳ BUILDER'S NOTE</span>
+
+                        <div id="stageSpeech">
+                            A great idea shouldn't have to wait for
+                            installations and complicated setup.
+                            Open your browser and start creating.
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="stage-widgets">
+
+                    <div class="ui-card product-mini">
+
+                        <div class="product-cover" id="productCover">
+                            <span class="cover-symbol" id="coverSymbol">
+                                &lt;/&gt;
+                            </span>
+                            <span class="cover-caption">LADESTACK</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3 id="productName">GB Coder</h3>
+
+                            <p id="productDescription">
+                                Your browser-based development studio.
+                            </p>
+
+                            <div class="mini-tags" id="productTags">
+                                <span>Web IDE</span>
+                                <span>Monaco</span>
+                                <span>BYOK AI</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="ui-card workflow">
+
+                        <div class="window-bar">
+                            <i></i><i></i><i></i>
+                            <span id="workflowName">
+                                GB Coder · Workflow
+                            </span>
+                        </div>
+
+                        <div id="workflowRows">
+
+                            <div class="workflow-row">
+                                <div class="workflow-icon">⌘</div>
+                                <div class="workflow-text">
+                                    <b>Create a project</b>
+                                    <small>Start with your idea</small>
+                                </div>
+                                <span class="workflow-check">✓</span>
+                            </div>
+
+                            <div class="workflow-row">
+                                <div class="workflow-icon">⌘</div>
+                                <div class="workflow-text">
+                                    <b>Write your code</b>
+                                    <small>Monaco editing experience</small>
+                                </div>
+                                <span class="workflow-check">✓</span>
+                            </div>
+
+                            <div class="workflow-row">
+                                <div class="workflow-icon">↗</div>
+                                <div class="workflow-text">
+                                    <b>Preview the result</b>
+                                    <small>Explore your interface</small>
+                                </div>
+                                <span class="workflow-check">✓</span>
+                            </div>
+
+                            <div class="workflow-row">
+                                <div class="workflow-icon">↓</div>
+                                <div class="workflow-text">
+                                    <b>Export your work</b>
+                                    <small>Keep your projects portable</small>
+                                </div>
+                                <span class="workflow-check">✓</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="ui-card result-note">
+
+                        <div class="result-label">
+                            <span>✳ Product spotlight</span>
+                            <span>↗</span>
+                        </div>
+
+                        <h3 id="resultTitle">
+                            Your next idea starts here.
+                        </h3>
+
+                        <p id="resultDescription">
+                            From quick prototypes to browser-based
+                            development experiments.
+                        </p>
+
+                        <a class="btn btn-dark"
+                           id="productLink"
+                           href="https://code.ladestack.in/"
+                           target="_blank" rel="noopener noreferrer">
+                            Explore product ↗
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="stage-footer">
+
+                    <span>FIG. 02 — CONCEPTUAL PRODUCT INTERFACE</span>
+
+                    <div class="stage-counter" id="stageCounter"
+                         aria-hidden="true">
+                        <i class="active"></i>
+                        <i></i><i></i><i></i><i></i>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================
+     EXPERTISE
+====================================== -->
+
+<section class="section section-border" id="expertise">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <div class="eyebrow">The intersection of disciplines</div>
+            <h2>It starts with <em>curiosity.</em></h2>
+
+            <p>
+                From the first sketch to the final line of code.
+                Explore the areas where I spend my creative energy.
+            </p>
+        </div>
+
+        <form class="capability-search reveal" id="capabilityForm">
+
+            <span class="search-badge">✳ EXPLORE</span>
+
+            <input type="search"
+                   id="capabilityInput"
+                   aria-label="Find an area of expertise"
+                   placeholder="Try UI/UX, frontend, AI or backend...">
+
+            <button type="submit">Find ↗</button>
+
+        </form>
+
+        <div class="capabilities reveal">
+
+            <div class="capability-tabs" aria-label="Expertise categories">
+
+                <button class="cap-tab active" data-cap="0"
+                        aria-pressed="true">
+
+                    <span class="cap-number">01</span>
+
+                    <span>
+                        <h3>UI/UX Design</h3>
+                        <p>Thoughtful digital experiences.</p>
+
+                        <span class="cap-description">
+                            Interface design, visual systems,
+                            accessibility and interaction patterns.
+                            Turning complexity into clarity.
+                        </span>
+                    </span>
+
+                </button>
+
+                <button class="cap-tab" data-cap="1"
+                        aria-pressed="false">
+
+                    <span class="cap-number">02</span>
+                    <span>
+                        <h3>Frontend Engineering</h3>
+                        <p>Interfaces brought to life.</p>
+                        <span class="cap-description">
+                            Responsive layouts, modern frameworks,
+                            motion, performance and browser APIs.
+                        </span>
+                    </span>
+
+                </button>
+
+                <button class="cap-tab" data-cap="2"
+                        aria-pressed="false">
+
+                    <span class="cap-number">03</span>
+                    <span>
+                        <h3>Full-Stack Development</h3>
+                        <p>Beyond the interface.</p>
+                        <span class="cap-description">
+                            Connecting frontend experiences with APIs,
+                            data storage and application services.
+                        </span>
+                    </span>
+
+                </button>
+
+                <button class="cap-tab" data-cap="3"
+                        aria-pressed="false">
+
+                    <span class="cap-number">04</span>
+                    <span>
+                        <h3>AI & Automation</h3>
+                        <p>Experimenting with intelligence.</p>
+                        <span class="cap-description">
+                            Exploring AI coding agents,
+                            BYOK integrations and practical
+                            automation workflows.
+                        </span>
+                    </span>
+
+                </button>
+
+                <button class="cap-tab" data-cap="4"
+                        aria-pressed="false">
+
+                    <span class="cap-number">05</span>
+                    <span>
+                        <h3>Product Research</h3>
+                        <p>Making better decisions.</p>
+                        <span class="cap-description">
+                            Understanding existing systems,
+                            identifying constraints and exploring
+                            new product opportunities.
+                        </span>
+                    </span>
+
+                </button>
+
+            </div>
+
+            <div class="cap-display">
+
+                <div class="browser-mockup">
+
+                    <div class="browser-top">
+                        <i></i><i></i><i></i>
+                        <div class="browser-address">
+                            ladestack / creative-workspace
+                        </div>
+                    </div>
+
+                    <div class="browser-inner">
+
+                        <div class="browser-content">
+
+                            <h4 id="capTitle">Creative workspace</h4>
+
+                            <div class="visual-grid">
+
+                                <div class="visual-tile">
+                                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=400&q=75"
+                                         alt="Laptop development workspace"
+                                         loading="lazy">
+                                    <span class="visual-caption">
+                                        Interface systems
+                                    </span>
+                                </div>
+
+                                <div class="visual-tile">
+                                    <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=400&q=75"
+                                         alt="Creative design materials"
+                                         loading="lazy">
+                                    <span class="visual-caption">
+                                        Visual exploration
+                                    </span>
+                                </div>
+
+                                <div class="visual-tile">
+                                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=75"
+                                         alt="Analytics on a laptop"
+                                         loading="lazy">
+                                    <span class="visual-caption">
+                                        User journeys
+                                    </span>
+                                </div>
+
+                                <div class="visual-tile">
+                                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=75"
+                                         alt="Computer workspace"
+                                         loading="lazy">
+                                    <span class="visual-caption">
+                                        Prototypes
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="browser-chat">
+
+                            <div class="browser-chat-header">
+                                <span style="font-size:23px">g.</span>
+                                Builder's workspace
+                            </div>
+
+                            <div class="chat-bubble" id="capQuestion">
+                                How can we make this experience feel simpler?
+                            </div>
+
+                            <div class="chat-reply" id="capAnswer">
+                                Start with the user's goal.
+                                Remove distractions, establish a clear
+                                hierarchy and make each interaction meaningful.
+                            </div>
+
+                            <a href="#work">Explore related work ↗</a>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =====================================
+     EDITORIAL FEATURE SHOWCASE
+====================================== -->
+
+<section class="section section-border showcase">
+
+    <div class="orbit-decoration"></div>
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">A universe of useful things</div>
+
+            <h2>
+                One builder, creating for
+                <br>
+                <em>developers, creators and everyone.</em>
+            </h2>
+
+        </div>
+
+    </div>
+
+    <div class="feature-carousel reveal">
+
+        <article class="feature-card">
+
+            <div class="feature-image">
+                <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85"
+                     alt="Writing and documentation workspace"
+                     loading="lazy">
+
+                <span class="feature-badge">
+                    01 / DOCUMENTS
+                </span>
+
+                <div class="feature-overlay">
+                    <span>Make documents work for you.</span>
+                </div>
+            </div>
+
+            <div class="feature-info">
+                <h3>LS PDF</h3>
+
+                <p>
+                    A practical, local-first PDF toolkit.
+                </p>
+
+                <footer>
+                    <span>DOCUMENT UTILITIES</span>
+                    <a href="https://pdf.ladestack.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        Explore ↗
+                    </a>
+                </footer>
+            </div>
+
+        </article>
+
+        <article class="feature-card center">
+
+            <div class="feature-image">
+
+                <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1300&q=85"
+                     alt="Peaceful mountains and a lakeside landscape"
+                     loading="lazy">
+
+                <span class="feature-badge">
+                    02 / FEATURED PRODUCT
+                </span>
+
+                <div class="feature-overlay">
+                    <span>✳ Great ideas deserve room to grow.</span>
+                </div>
+
+            </div>
+
+            <div class="feature-info">
+
+                <h3>GB Coder — Create without boundaries.</h3>
+
+                <p>
+                    My ongoing exploration of browser-native
+                    development environments and creative coding.
+                </p>
+
+                <footer>
+                    <span>BROWSER IDE · LADESTACK</span>
+
+                    <a href="https://code.ladestack.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        Explore ↗
+                    </a>
+                </footer>
+
+            </div>
+        </article>
+
+        <article class="feature-card">
+
+            <div class="feature-image">
+
+                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"
+                     alt="Modern creative studio with plants"
+                     loading="lazy">
+
+                <span class="feature-badge">
+                    03 / PRODUCTIVITY
+                </span>
+
+                <div class="feature-overlay">
+                    <span>Your story, beautifully structured.</span>
+                </div>
+
+            </div>
+
+            <div class="feature-info">
+
+                <h3>Swift Resume</h3>
+
+                <p>
+                    Create structured resumes with a focused
+                    editing experience.
+                </p>
+
+                <footer>
+                    <span>CAREER TOOLS</span>
+
+                    <a href="https://resume.ladestack.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        Explore ↗
+                    </a>
+                </footer>
+
+            </div>
+        </article>
+
+    </div>
+
+    <div class="showcase-link">
+        <a href="https://ladestack.in/apps"
+           target="_blank" rel="noopener noreferrer"
+           class="btn btn-outline">
+            Discover the ecosystem ↗
+        </a>
+    </div>
+
+</section>
+
+<!-- =====================================
+     SELECTED PROJECTS
+====================================== -->
+
+<section class="section gallery" id="work">
+
+    <div class="container narrow">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">Made with curiosity</div>
+
+            <h2>Real projects. <em>Real ideas.</em></h2>
+
+            <p>
+                Explore a selection of independent products
+                and experiments from my development journey.
+            </p>
+
+        </div>
+
+        <div class="gallery-head">
+
+            <button class="gallery-control" id="galleryPrev"
+                    aria-label="Previous projects">←</button>
+
+            <button class="gallery-control" id="galleryNext"
+                    aria-label="Next projects">→</button>
+
+        </div>
+
+        <div class="gallery-track" id="galleryTrack" tabindex="0"
+             aria-label="Project gallery">
+
+            <a class="gallery-card"
+               href="https://code.ladestack.in/"
+               target="_blank" rel="noopener noreferrer">
+
+                <div class="gallery-image">
+
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=85"
+                         alt="Code editor illustration"
+                         loading="lazy">
+
+                    <span class="launch-icon">↗</span>
+
+                </div>
+
+                <div class="gallery-type">Developer tools</div>
+
+                <h3>GB Coder</h3>
+
+                <p>A development studio for the browser.</p>
+
+            </a>
+
+            <a class="gallery-card"
+               href="https://md2pdf.ladestack.in/"
+               target="_blank" rel="noopener noreferrer">
+
+                <div class="gallery-image">
+
+                    <img src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=700&q=85"
+                         alt="Printed documents and writing"
+                         loading="lazy">
+
+                    <span class="launch-icon">↗</span>
+
+                </div>
+
+                <div class="gallery-type">Documentation</div>
+
+                <h3>MD2PDF</h3>
+
+                <p>Turn Markdown into polished documents.</p>
+
+            </a>
+
+            <a class="gallery-card"
+               href="https://img.ladestack.in/"
+               target="_blank" rel="noopener noreferrer">
+
+                <div class="gallery-image">
+
+                    <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=700&q=85"
+                         alt="Colorful abstract artwork"
+                         loading="lazy">
+
+                    <span class="launch-icon">↗</span>
+
+                </div>
+
+                <div class="gallery-type">Creative utilities</div>
+
+                <h3>LS Image Compressor</h3>
+
+                <p>Optimize images with less friction.</p>
+
+            </a>
+
+            <a class="gallery-card"
+               href="https://land.ladestack.in/"
+               target="_blank" rel="noopener noreferrer">
+
+                <div class="gallery-image">
+
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=85"
+                         alt="Agricultural green fields"
+                         loading="lazy">
+
+                    <span class="launch-icon">↗</span>
+
+                </div>
+
+                <div class="gallery-type">Regional utilities</div>
+
+                <h3>Bharat Land Converter</h3>
+
+                <p>Explore Indian land measurement units.</p>
+
+            </a>
+
+            <a class="gallery-card"
+               href="https://games-ladestack.vercel.app/"
+               target="_blank" rel="noopener noreferrer">
+
+                <div class="gallery-image">
+
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=85"
+                         alt="Retro gaming setup"
+                         loading="lazy">
+
+                    <span class="launch-icon">↗</span>
+
+                </div>
+
+                <div class="gallery-type">Creative experiments</div>
+
+                <h3>GameHub</h3>
+
+                <p>A collection of browser game experiments.</p>
+
+            </a>
+
+            <a class="gallery-card"
+               href="https://ladestack.in/"
+               target="_blank" rel="noopener noreferrer">
+
+                <div class="gallery-image">
+
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=85"
+                         alt="Electronic technology components"
+                         loading="lazy">
+
+                    <span class="launch-icon">↗</span>
+
+                </div>
+
+                <div class="gallery-type">Product ecosystem</div>
+
+                <h3>LadeStack</h3>
+
+                <p>One home for practical digital tools.</p>
+
+            </a>
+
+        </div>
+
+        <div class="gallery-bottom">
+
+            <a class="btn btn-outline"
+               href="https://github.com/girishlade111"
+               target="_blank" rel="noopener noreferrer">
+                View my GitHub repositories ↗
+            </a>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- =====================================
+     PHILOSOPHY BENTO GRID
+====================================== -->
+
+<section class="section section-border" id="philosophy">
+
+    <div class="container narrow">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">Behind the work</div>
+
+            <h2>Curious how it all <em>works?</em></h2>
+
+            <p>
+                The ideas, principles and technical interests
+                that shape everything I create.
+            </p>
+
+        </div>
+
+        <div class="bento reveal">
+
+            <article class="bento-card large">
+
+                <div class="bento-image">
+                    <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=85"
+                         alt="Software engineering source code"
+                         loading="lazy">
+                </div>
+
+                <div class="bento-body">
+
+                    <small>01 / ENGINEERING</small>
+
+                    <div>
+                        <h3>Complex systems. Simple experiences.</h3>
+
+                        <p>
+                            Good software hides unnecessary complexity
+                            without limiting what users can achieve.
+                        </p>
+                    </div>
+
+                    <a class="bento-arrow"
+                       href="https://github.com/girishlade111"
+                       aria-label="Explore engineering projects"
+                       target="_blank" rel="noopener noreferrer">
+                        ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+            <article class="bento-card pink">
+
+                <small>02 / Design</small>
+
+                <div>
+                    <div class="bento-number">01.</div>
+                    <h3>People first.</h3>
+                    <p>Start with real needs, not decoration.</p>
+                </div>
+
+                <a href="#expertise" class="bento-arrow"
+                   aria-label="Explore design expertise">↗</a>
+
+            </article>
+
+            <article class="bento-card blue">
+
+                <small>03 / Mindset</small>
+
+                <div>
+                    <div class="bento-number">∞</div>
+                    <h3>Always learning.</h3>
+                    <p>Stay curious. Keep improving.</p>
+                </div>
+
+                <a href="#about" class="bento-arrow"
+                   aria-label="Read about my background">↗</a>
+
+            </article>
+
+            <article class="bento-card mint">
+
+                <small>04 / Architecture</small>
+
+                <div>
+                    <h3>Local-first, when possible.</h3>
+                    <p>
+                        Respect people's files, privacy and control.
+                    </p>
+                </div>
+
+                <a href="https://pdf.ladestack.in/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="bento-arrow"
+                   aria-label="Explore LS PDF">↗</a>
+
+            </article>
+
+            <article class="bento-card yellow">
+
+                <small>05 / Products</small>
+
+                <div>
+                    <h3>Less friction. More creation.</h3>
+                    <p>
+                        Tools should make work easier,
+                        not become work themselves.
+                    </p>
+                </div>
+
+                <a href="#projects" class="bento-arrow"
+                   aria-label="Explore my products">↗</a>
+
+            </article>
+
+            <article class="bento-card last">
+
+                <div class="bento-image" style="background:#7dc59a">
+                    <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=800&q=85"
+                         alt="Open green landscape"
+                         loading="lazy">
+                </div>
+
+                <div class="bento-body">
+
+                    <small>06 / What's next</small>
+
+                    <div>
+
+                        <h3>A little more human.</h3>
+
+                        <p>
+                            Exploring intelligent tools and meaningful
+                            software that give people more freedom
+                            to learn, work and create.
+                        </p>
+
+                    </div>
+
+                    <a href="#contact" class="bento-arrow"
+                       aria-label="Start a conversation">↗</a>
+
+                </div>
+
+            </article>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- =====================================
+     CONTACT
+====================================== -->
+
+<section class="contact-cta" id="contact">
+
+    <div class="cta-image"></div>
+    <div class="speed-lines"></div>
+
+    <div class="cta-inner reveal">
+
+        <div class="eyebrow">The next great idea</div>
+
+        <h2>
+            Let's put ideas
+            <em>to work.</em>
+        </h2>
+
+        <p>
+            Have a project, a creative experiment or
+            something interesting to build?
+            I'd love to hear about it.
+        </p>
+
+        <div class="cta-actions">
+
+            <a class="btn btn-dark"
+               href="mailto:admin@ladestack.in">
+                <span style="color:#f8cf55">✳</span>
+                Start a conversation ↗
+            </a>
+
+            <a class="btn btn-light"
+               href="https://www.linkedin.com/in/girish-lade/"
+               target="_blank" rel="noopener noreferrer">
+                Connect on LinkedIn ↗
+            </a>
+
+        </div>
+
+        <button class="copy-email" id="copyEmail">
+            admin@ladestack.in
+            <span>▢</span>
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- =====================================
+     FOOTER
+====================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-top">
+
+            <div>
+
+                <a href="#top" class="brand">
+                    <span class="brand-mark">g.</span>
+                    lade.dev
+                </a>
+
+                <h3 class="footer-tagline">
+                    Make every idea
+                    <br>
+                    <em>worth building.</em>
+                </h3>
+
+            </div>
+
+            <div class="footer-contact">
+
+                <div class="eyebrow">Let's stay connected</div>
+
+                <a href="mailto:admin@ladestack.in"
+                   class="footer-email">
+                    <span>admin@ladestack.in</span>
+                    <b>Say hello ↗</b>
+                </a>
+
+                <p>
+                    Ideas, collaborations, product feedback
+                    and interesting technical conversations.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-columns">
+
+            <div class="footer-col">
+                <h4>Portfolio</h4>
+                <a href="#about">About me</a>
+                <a href="#expertise">Expertise</a>
+                <a href="#work">Selected work</a>
+                <a href="#philosophy">Philosophy</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Products</h4>
+                <a href="https://code.ladestack.in/">GB Coder</a>
+                <a href="https://pdf.ladestack.in/">LS PDF</a>
+                <a href="https://md2pdf.ladestack.in/">MD2PDF</a>
+                <a href="https://resume.ladestack.in/">Swift Resume</a>
+                <a href="https://img.ladestack.in/">LS Image Compressor</a>
+                <a href="https://land.ladestack.in/">Bharat Land Converter</a>
+                <a href="https://games-ladestack.vercel.app/">GameHub</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>LadeStack</h4>
+                <a href="https://ladestack.in/">Main platform</a>
+                <a href="https://ladestack.in/apps">Applications</a>
+                <a href="https://ladestack.in/about">About LadeStack</a>
+                <a href="https://ladestack.in/docs">Documentation</a>
+                <a href="https://ladestack.in/faq">FAQ</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Source Code</h4>
+                <a href="https://github.com/girishlade111">GitHub Profile</a>
+                <a href="https://github.com/girishlade111/GB-CODER-PUBLIC-ALPHA">GB Coder repository</a>
+                <a href="https://github.com/girishlade111/LS-PDF">LS PDF repository</a>
+                <a href="https://github.com/girishlade111/ReadmePDF">MD2PDF repository</a>
+                <a href="https://github.com/girishlade111/Image-Compressor">Image Compressor</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Socials</h4>
+                <a href="https://www.linkedin.com/in/girish-lade/">LinkedIn ↗</a>
+                <a href="https://github.com/girishlade111">GitHub ↗</a>
+                <a href="https://www.instagram.com/girish_lade_/">Instagram ↗</a>
+                <a href="https://codepen.io/Girish-Lade-the-looper">CodePen ↗</a>
+                <a href="mailto:admin@ladestack.in">Email ↗</a>
+            </div>
+
+        </div>
+
+        <div class="footer-tech">
+            <strong>Tools I explore & build with</strong>
+            <span>React</span>
+            <span>TypeScript</span>
+            <span>Node.js</span>
+            <span>Astro</span>
+            <span>Figma</span>
+            <span>GitHub</span>
+            <span>Browser APIs</span>
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="year">2026</span>
+                Girish Balaso Lade. All rights reserved.
+            </span>
+
+            <span>
+                Designed with curiosity in India.
+                Photography via Unsplash.
+            </span>
+
+            <a href="#top" class="back-top">
+                Back to top ↑
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+    Email address copied.
+</div>
+
+<script>
+
+/* =========================================
+   PROJECT DATA
+========================================= */
+
+const projects = [
+
+    {
+        name: "GB Coder",
+        title: "Turn any idea into <em>working code.</em>",
+        description: "Your browser-based development studio.",
+        speech: "A great idea shouldn't have to wait for installations and complicated setup. Open your browser and start creating.",
+        symbol: "</>",
+        tags: ["Web IDE", "Monaco", "BYOK AI"],
+        color: "#f77f65",
+        gradient: "linear-gradient(145deg,#e8534f,#fc8e64,#f5cd70)",
+        result: "Your next idea starts here.",
+        resultDescription: "From quick prototypes to browser-based development experiments.",
+        link: "https://code.ladestack.in/",
+        workflow: [
+            ["⌘", "Create a project", "Start with your idea"],
+            ["{}", "Write your code", "Monaco editing experience"],
+            ["↗", "Preview the result", "Explore your interface"],
+            ["↓", "Export your work", "Keep your projects portable"]
+        ]
+    },
+
+    {
+        name: "LS PDF",
+        title: "Make every document <em>work for you.</em>",
+        description: "A practical, local-first PDF toolkit.",
+        speech: "Everyday document tasks should be straightforward. I explore browser-first processing to reduce unnecessary file uploads.",
+        symbol: "PDF",
+        tags: ["Documents", "Local-first", "Utilities"],
+        color: "#f3ad96",
+        gradient: "linear-gradient(145deg,#f04e4c,#ff9774,#efc1a2)",
+        result: "Simpler document workflows.",
+        resultDescription: "Explore merging, organizing, converting and processing PDF documents.",
+        link: "https://pdf.ladestack.in/",
+        workflow: [
+            ["↑", "Choose a document", "Select your PDF files"],
+            ["▤", "Choose a tool", "Find the operation you need"],
+            ["⚙", "Process your files", "Browser-oriented workflows"],
+            ["↓", "Download output", "Keep your finished document"]
+        ]
+    },
+
+    {
+        name: "MD2PDF",
+        title: "Turn your writing into <em>beautiful documents.</em>",
+        description: "Markdown publishing and document creation.",
+        speech: "Good technical writing deserves a good presentation. Bring notes, README files and documentation into a readable format.",
+        symbol: "M↓",
+        tags: ["Markdown", "Publishing", "PDF"],
+        color: "#c8ddeb",
+        gradient: "linear-gradient(145deg,#456882,#7aa5bd,#a9d9e3)",
+        result: "Documentation, beautifully organized.",
+        resultDescription: "Create polished documents from Markdown and repository content.",
+        link: "https://md2pdf.ladestack.in/",
+        workflow: [
+            ["M", "Add Markdown", "Bring your existing content"],
+            ["Aa", "Structure the document", "Organize your writing"],
+            ["▤", "Review the layout", "Prepare for publication"],
+            ["↓", "Export as PDF", "Share your finished work"]
+        ]
+    },
+
+    {
+        name: "Swift Resume",
+        title: "Tell your story <em>with confidence.</em>",
+        description: "A focused resume-building experience.",
+        speech: "Creating a professional resume shouldn't require fighting complicated layout tools. Focus on the story you want to tell.",
+        symbol: "CV",
+        tags: ["Career", "Resume", "Productivity"],
+        color: "#d4e5bb",
+        gradient: "linear-gradient(145deg,#487a54,#8abf8b,#d8e7ad)",
+        result: "Make a meaningful first impression.",
+        resultDescription: "Build structured resumes with a live editing and preview workflow.",
+        link: "https://resume.ladestack.in/",
+        workflow: [
+            ["Aa", "Add your information", "Build your professional profile"],
+            ["▤", "Choose a structure", "Organize your experience"],
+            ["◉", "Review your resume", "Refine your presentation"],
+            ["↓", "Export your resume", "Prepare for your next opportunity"]
+        ]
+    },
+
+    {
+        name: "LS Image Compressor",
+        title: "Create lighter images. <em>Less friction.</em>",
+        description: "Browser-first image optimization.",
+        speech: "A simpler image workflow can make websites faster and creative work easier. Optimize your assets without unnecessary complexity.",
+        symbol: "◈",
+        tags: ["Images", "Compression", "Browser-first"],
+        color: "#edd6a6",
+        gradient: "linear-gradient(145deg,#ab7743,#e9ac56,#f7d88f)",
+        result: "Make your images work smarter.",
+        resultDescription: "Explore image resizing, format conversion and compression.",
+        link: "https://img.ladestack.in/",
+        workflow: [
+            ["↑", "Choose images", "Select your visual assets"],
+            ["⚙", "Configure output", "Choose your settings"],
+            ["◈", "Optimize", "Prepare smaller assets"],
+            ["↓", "Save your images", "Use the optimized output"]
+        ]
+    }
+
+];
+
+/* =========================================
+   PRODUCT TAB INTERACTIONS
+========================================= */
+
+const projectTabs = Array.from(
+    document.querySelectorAll(".project-tab")
+);
+
+const projectStage = document.getElementById("projectStage");
+
+function selectProject(index) {
+
+    const project = projects[index];
+
+    if (!project) return;
+
+    projectTabs.forEach((tab, i) => {
+        tab.classList.toggle("active", i === index);
+        tab.setAttribute("aria-selected", String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+    });
+
+    projectStage.setAttribute(
+        "aria-labelledby",
+        "projectTab" + index
+    );
+
+    projectStage.style.backgroundColor = project.color;
+
+    document.getElementById("stageTitle").innerHTML =
+        "<span>" + project.title + "</span>";
+
+    document.getElementById("stageSpeech").textContent =
+        project.speech;
+
+    document.getElementById("productName").textContent =
+        project.name;
+
+    document.getElementById("productDescription").textContent =
+        project.description;
+
+    document.getElementById("coverSymbol").textContent =
+        project.symbol;
+
+    document.getElementById("productCover").style.background =
+        project.gradient;
+
+    document.getElementById("workflowName").textContent =
+        project.name + " · Workflow";
+
+    document.getElementById("resultTitle").textContent =
+        project.result;
+
+    document.getElementById("resultDescription").textContent =
+        project.resultDescription;
+
+    document.getElementById("productLink").href =
+        project.link;
+
+    const tagContainer = document.getElementById("productTags");
+
+    tagContainer.replaceChildren();
+
+    project.tags.forEach(tag => {
+        const span = document.createElement("span");
+        span.textContent = tag;
+        tagContainer.appendChild(span);
+    });
+
+    const rows = document.getElementById("workflowRows");
+
+    rows.replaceChildren();
+
+    project.workflow.forEach(step => {
+
+        const row = document.createElement("div");
+        row.className = "workflow-row";
+
+        const icon = document.createElement("div");
+        icon.className = "workflow-icon";
+        icon.textContent = step[0];
+
+        const text = document.createElement("div");
+        text.className = "workflow-text";
+
+        const title = document.createElement("b");
+        title.textContent = step[1];
+
+        const desc = document.createElement("small");
+        desc.textContent = step[2];
+
+        text.append(title, desc);
+
+        const check = document.createElement("span");
+        check.className = "workflow-check";
+        check.textContent = "✓";
+        check.setAttribute("aria-hidden", "true");
+
+        row.append(icon, text, check);
+        rows.appendChild(row);
+
+    });
+
+    document.querySelectorAll("#stageCounter i")
+        .forEach((dot, i) => {
+            dot.classList.toggle("active", i === index);
+        });
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+        projectStage.querySelector(".stage-widgets").animate(
+            [
+                { opacity: .35, transform: "translateY(10px)" },
+                { opacity: 1, transform: "translateY(0)" }
+            ],
+            {
+                duration: 350,
+                easing: "ease-out"
+            }
+        );
+
+    }
+
+}
+
+projectTabs.forEach((tab, index) => {
+
+    tab.addEventListener("click", () => selectProject(index));
+
+    tab.addEventListener("keydown", event => {
+
+        let next = index;
+
+        if (event.key === "ArrowRight") {
+            next = (index + 1) % projects.length;
+        } else if (event.key === "ArrowLeft") {
+            next = (index - 1 + projects.length) % projects.length;
+        } else if (event.key === "Home") {
+            next = 0;
+        } else if (event.key === "End") {
+            next = projects.length - 1;
+        } else {
+            return;
+        }
+
+        event.preventDefault();
+
+        selectProject(next);
+
+        projectTabs[next].focus();
+
+    });
+
+});
+
+selectProject(0);
+
+/* =========================================
+   CAPABILITY DATA
+========================================= */
+
+const capabilities = [
+
+    {
+        title: "Creative workspace",
+        question: "How can we make this experience feel simpler?",
+        answer: "Start with the user's goal. Remove distractions, establish a clear hierarchy and make each interaction meaningful.",
+        captions: [
+            "Interface systems",
+            "Visual exploration",
+            "User journeys",
+            "Prototypes"
+        ],
+        keywords: "ui ux design figma interface creative typography visual"
+    },
+
+    {
+        title: "Frontend workspace",
+        question: "How do we bring the design to life?",
+        answer: "Use semantic structure, responsive styling and purposeful interactions. Build interfaces that work across devices.",
+        captions: [
+            "Components",
+            "Responsive layouts",
+            "Performance",
+            "Interactions"
+        ],
+        keywords: "frontend react html css javascript typescript web animation"
+    },
+
+    {
+        title: "Application architecture",
+        question: "How should the application fit together?",
+        answer: "Choose architecture around the real workflow. Consider APIs, persistence, error handling and clear security boundaries.",
+        captions: [
+            "Architecture",
+            "Data storage",
+            "API integration",
+            "Deployment"
+        ],
+        keywords: "full stack fullstack backend node database api architecture"
+    },
+
+    {
+        title: "AI experimentation lab",
+        question: "Where can intelligent tools reduce friction?",
+        answer: "Explore provider-independent integrations, assisted development and automation while keeping verification and user control central.",
+        captions: [
+            "AI workflows",
+            "Model integration",
+            "Automation",
+            "Developer agents"
+        ],
+        keywords: "ai artificial intelligence automation agents llm byok"
+    },
+
+    {
+        title: "Research & product lab",
+        question: "What is the actual problem worth solving?",
+        answer: "Study the workflow, identify constraints, compare existing approaches and test a small solution before adding more complexity.",
+        captions: [
+            "Research",
+            "Product strategy",
+            "Experiments",
+            "Iteration"
+        ],
+        keywords: "research product strategy analysis experiment ideas"
+    }
+
+];
+
+const capTabs = Array.from(
+    document.querySelectorAll(".cap-tab")
+);
+
+function selectCapability(index) {
+
+    const data = capabilities[index];
+
+    if (!data) return;
+
+    capTabs.forEach((tab, i) => {
+
+        tab.classList.toggle("active", i === index);
+
+        tab.setAttribute(
+            "aria-pressed",
+            String(i === index)
+        );
+
+    });
+
+    document.getElementById("capTitle").textContent =
+        data.title;
+
+    document.getElementById("capQuestion").textContent =
+        data.question;
+
+    document.getElementById("capAnswer").textContent =
+        data.answer;
+
+    document.querySelectorAll(".visual-caption")
+        .forEach((caption, i) => {
+            caption.textContent = data.captions[i];
+        });
+
+}
+
+capTabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectCapability(i));
+});
+
+/* =========================================
+   CAPABILITY SEARCH
+========================================= */
+
+document.getElementById("capabilityForm")
+    .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const query = document.getElementById("capabilityInput")
+            .value.toLowerCase().trim();
+
+        if (!query) {
+            showToast("Try design, frontend, backend, AI or research.");
+            return;
+        }
+
+        const words = query.split(/\s+/);
+
+        const scored = capabilities.map((cap, index) => ({
+            index,
+            score: words.filter(word =>
+                cap.keywords.includes(word)
+            ).length
+        }));
+
+        scored.sort((a, b) => b.score - a.score);
+
+        if (scored[0].score === 0) {
+            showToast("No matching area. Try a different keyword.");
+            return;
+        }
+
+        selectCapability(scored[0].index);
+
+        document.querySelector(".capabilities")
+            .scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
+    });
+
+/* =========================================
+   HERO PROMPT
+========================================= */
+
+const prompts = [
+    "Hey, let's build something useful.",
+    "Turn your curiosity into a product.",
+    "Make the internet a little better.",
+    "Good ideas deserve great interfaces.",
+    "Create. Experiment. Learn. Repeat."
+];
+
+let promptIndex = 0;
+
+const heroPrompt = document.getElementById("heroPrompt");
+
+const promptText = document.getElementById("promptText");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (!reducedMotion) {
+
+    setInterval(() => {
+
+        promptIndex = (promptIndex + 1) % prompts.length;
+
+        promptText.animate(
+            [
+                { opacity: 1, transform: "translateY(0)" },
+                { opacity: 0, transform: "translateY(-4px)" }
+            ],
+            { duration: 180 }
+        ).onfinish = () => {
+
+            promptText.textContent = prompts[promptIndex];
+
+            promptText.animate(
+                [
+                    { opacity: 0, transform: "translateY(4px)" },
+                    { opacity: 1, transform: "translateY(0)" }
+                ],
+                { duration: 300 }
+            );
+
+        };
+
+    }, 4500);
+
+}
+
+heroPrompt.addEventListener("click", () => {
+
+    document.getElementById("contact").scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth"
+    });
+
+});
+
+/* =========================================
+   PROJECT GALLERY
+========================================= */
+
+const gallery = document.getElementById("galleryTrack");
+
+function scrollGallery(direction) {
+
+    const card = gallery.querySelector(".gallery-card");
+
+    const amount = card.getBoundingClientRect().width + 15;
+
+    gallery.scrollBy({
+        left: direction * amount,
+        behavior: reducedMotion ? "auto" : "smooth"
+    });
+
+}
+
+document.getElementById("galleryPrev")
+    .addEventListener("click", () => scrollGallery(-1));
+
+document.getElementById("galleryNext")
+    .addEventListener("click", () => scrollGallery(1));
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+function closeMenu() {
+
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+
+}
+
+menuToggle.addEventListener("click", () => {
+
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+    menuToggle.textContent = isOpen ? "×" : "☰";
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+});
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".nav")) closeMenu();
+});
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 850) closeMenu();
+});
+
+/* =========================================
+   SCROLL REVEAL
+========================================= */
+
+if ("IntersectionObserver" in window && !reducedMotion) {
+
+    document.documentElement.classList.add("js");
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.08
+    });
+
+    document.querySelectorAll(".reveal")
+        .forEach(element => observer.observe(element));
+
+}
+
+/* =========================================
+   READING PROGRESS
+========================================= */
+
+function updateProgress() {
+
+    const documentHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = documentHeight > 0
+        ? (window.scrollY / documentHeight) * 100
+        : 0;
+
+    document.getElementById("progressBar").style.width =
+        Math.min(100, Math.max(0, progress)) + "%";
+
+}
+
+window.addEventListener("scroll", updateProgress, {
+    passive: true
+});
+
+window.addEventListener("resize", updateProgress);
+
+updateProgress();
+
+/* =========================================
+   COPY EMAIL & TOAST
+========================================= */
+
+let toastTimer;
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+
+}
+
+document.getElementById("copyEmail")
+    .addEventListener("click", async () => {
+
+        const email = "admin@ladestack.in";
+
+        try {
+
+            await navigator.clipboard.writeText(email);
+
+            showToast("✓ Email address copied.");
+
+        } catch (error) {
+
+            const field = document.createElement("textarea");
+
+            field.value = email;
+            field.style.position = "fixed";
+            field.style.opacity = "0";
+
+            document.body.appendChild(field);
+
+            field.select();
+
+            let copied = false;
+
+            try {
+                copied = document.execCommand("copy");
+            } catch (copyError) {
+                copied = false;
+            }
+
+            field.remove();
+
+            showToast(
+                copied
+                ? "✓ Email address copied."
+                : "Email: " + email
+            );
+
+        }
+
+    });
+
+/* =========================================
+   IMAGE FALLBACK
+========================================= */
+
+document.querySelectorAll("img").forEach(img => {
+
+    function useFallback() {
+
+        if (img.dataset.fallback) return;
+
+        img.dataset.fallback = "true";
+
+        img.src = "data:image/svg+xml;charset=UTF-8," +
+            encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 600 400">
+                    <rect width="600" height="400" fill="#cde5ee"/>
+                    <circle cx="460" cy="110" r="58" fill="#f8cf55"/>
+                    <path d="M0 300L160 120L320 300L420 180L600 340V400H0Z"
+                          fill="#7dc59a"/>
+                    <path d="M0 340L190 240L360 350L500 260L600 340V400H0Z"
+                          fill="#f77f65"/>
+                </svg>
+            `);
+
+    }
+
+    img.addEventListener("error", useFallback);
+
+    if (img.complete && img.naturalWidth === 0) {
+        useFallback();
+    }
+
+});
+
+/* =========================================
+   CURRENT YEAR
+========================================= */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
